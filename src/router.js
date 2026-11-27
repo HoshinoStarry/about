@@ -5,6 +5,7 @@ import AboutPage from '@/pages/AboutPage.vue';
 import DevicesPage from '@/pages/DevicesPage.vue';
 import FriendlinkPage from '@/pages/FriendlinkPage.vue';
 import GuestbookPage from '@/pages/GuestbookPage.vue';
+import NotFoundPage from '@/pages/NotFoundPage.vue';
 
 const routes = [
   {
@@ -36,6 +37,12 @@ const routes = [
     name: 'guestbook',
     component: GuestbookPage,
     meta: { label: '留言', icon: 'chat_bubble', requiresOversea: true },
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: NotFoundPage,
+    meta: { label: '404', hidden: true },
   },
 ];
 
