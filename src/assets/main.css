@@ -36,6 +36,11 @@
   --footer-bg: transparent;
   --soft-shadow: 0 14px 34px rgba(34, 56, 102, 0.08);
   --page-bg: var(--paper);
+  --cell-empty: #e2eefb;
+  --cell-1: #9be9a8;
+  --cell-2: #40c463;
+  --cell-3: #30a14e;
+  --cell-4: #216e39;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -58,6 +63,11 @@
     --footer-bg: transparent;
     --soft-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
     --page-bg: var(--paper);
+    --cell-empty: #132842;
+    --cell-1: #0e4429;
+    --cell-2: #006d32;
+    --cell-3: #26a641;
+    --cell-4: #39d353;
   }
 }
 
@@ -80,6 +90,11 @@
   --footer-bg: transparent;
   --soft-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
   --page-bg: var(--paper);
+  --cell-empty: #132842;
+  --cell-1: #0e4429;
+  --cell-2: #006d32;
+  --cell-3: #26a641;
+  --cell-4: #39d353;
 }
 
 :root[data-theme='light'] {
@@ -157,20 +172,4 @@ a {
 
 a {
   color: inherit;
-}
-
-.material-icons {
-  font-family: 'Material Icons';
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
 }

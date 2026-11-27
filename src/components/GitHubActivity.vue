@@ -47,7 +47,12 @@ const monthLabels = computed(() => {
     const month = Number(column[0].date.slice(5, 7));
     if (month === previousMonth) return;
 
-    labels.push({ key: `${column[0].date}-${columnIndex}`, label: `${month}月`, column: columnIndex + 1 });
+    const entry = { key: `${column[0].date}-${columnIndex}`, label: `${month}月`, column: columnIndex + 1 };
+    if (labels.length === 1 && columnIndex < 3) {
+      labels[0] = entry;
+    } else {
+      labels.push(entry);
+    }
     previousMonth = month;
   });
 
@@ -89,8 +94,8 @@ onMounted(loadContributions);
     <p v-if="error" class="state">{{ error }}</p>
     <template v-else>
       <p class="summary">
-        <strong>{{ total }}</strong> contributions
-        <span>{{ range }}</span>
+        <span class="summary-total"><strong>{{ total }}</strong> contributions</span>
+        <span class="summary-range">{{ range }}</span>
       </p>
 
       <div class="heatmap" :class="{ loading: isLoading }">
@@ -129,11 +134,6 @@ onMounted(loadContributions);
 
 <style scoped>
 .activity {
-  --cell-empty: #e2eefb;
-  --cell-1: #9be9a8;
-  --cell-2: #40c463;
-  --cell-3: #30a14e;
-  --cell-4: #216e39;
   margin-top: 1.5rem;
 }
 
@@ -159,11 +159,16 @@ onMounted(loadContributions);
   font-size: 0.9rem;
 }
 
+.summary-total {
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
 .summary strong {
   font-weight: 900;
 }
 
-.summary span {
+.summary-range {
   color: var(--muted);
   font-size: 0.78rem;
   white-space: nowrap;
@@ -187,6 +192,11 @@ onMounted(loadContributions);
   line-height: 1;
 }
 
+.months span {
+  white-space: nowrap;
+  overflow: visible;
+}
+
 .column {
   display: grid;
   align-content: start;
@@ -200,10 +210,14 @@ onMounted(loadContributions);
   background: var(--cell-empty);
 }
 
-.column .level-1 { background: var(--cell-1); }
-.column .level-2 { background: var(--cell-2); }
-.column .level-3 { background: var(--cell-3); }
-.column .level-4 { background: var(--cell-4); }
+.column .level-1,
+.legend .level-1 { background: var(--cell-1); }
+.column .level-2,
+.legend .level-2 { background: var(--cell-2); }
+.column .level-3,
+.legend .level-3 { background: var(--cell-3); }
+.column .level-4,
+.legend .level-4 { background: var(--cell-4); }
 
 .legend {
   display: flex;
@@ -229,23 +243,5 @@ onMounted(loadContributions);
   .months {
     display: none;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme])) .activity {
-    --cell-empty: #132842;
-    --cell-1: #0e4429;
-    --cell-2: #006d32;
-    --cell-3: #26a641;
-    --cell-4: #39d353;
-  }
-}
-
-:global(:root[data-theme='dark']) .activity {
-  --cell-empty: #132842;
-  --cell-1: #0e4429;
-  --cell-2: #006d32;
-  --cell-3: #26a641;
-  --cell-4: #39d353;
 }
 </style>
