@@ -2,10 +2,11 @@
 import { computed, markRaw, ref, onBeforeUnmount, onMounted, watch } from 'vue';
 import { RouterLink, RouterView } from 'vue-router';
 
-import avatarImage from './assets/avatar.png';
-import avatarHoverImage from './assets/avatar-hover.png';
-import logoImage from './assets/logo.png';
-import wechatQrCode from './assets/wechat_mp_qrcode.jpg';
+import avatarImage from './assets/avatar.webp';
+import avatarHoverImage from './assets/avatar-hover.webp';
+import logoImage from './assets/logo.webp';
+import wechatQrCode from './assets/wechat_mp_qrcode.webp?inline';
+import UiIcon from '@/components/icons/UiIcon.vue';
 
 import IconGithub from './components/icons/Github.vue';
 import IconBilibili from './components/icons/Bilibili.vue';
@@ -69,12 +70,15 @@ const userAsn = computed(() => {
   return /^AS/i.test(asn) ? asn.toUpperCase() : `AS${asn}`;
 });
 const isWechatDialogOpen = ref(false);
+const wechatQrError = ref(false);
 const isSumiNoticeOpen = ref(false);
 const isSumiMetaHidden = ref(false);
 const isProfileAlternate = ref(false);
 
 const themeMode = ref(null);
-const systemDark = ref(false);
+const systemDark = ref(
+  typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches,
+);
 const resolvedTheme = computed(() => themeMode.value ?? (systemDark.value ? 'dark' : 'light'));
 const themeLabel = computed(() => resolvedTheme.value === 'dark' ? '深色' : '浅色');
 let mediaQuery;
@@ -131,6 +135,7 @@ const fetchCloudflareNode = async () => {
 };
 
 const showWechatDialog = () => {
+  wechatQrError.value = false;
   isWechatDialogOpen.value = true;
 };
 
@@ -311,7 +316,7 @@ watch([themeMode, systemDark], () => {
               active-class="is-active"
               :to="item.path"
             >
-              <span class="material-symbols-rounded tab-icon" aria-hidden="true">{{ item.icon }}</span>
+              <UiIcon :name="item.icon" class="tab-icon" />
               <span class="tab-label">{{ item.label }}</span>
             </RouterLink>
           </nav>
@@ -325,7 +330,7 @@ watch([themeMode, systemDark], () => {
             @click="openSumiMeta"
           >
             <span>OC</span>
-            <span class="material-icons sumi-meta-icon" aria-hidden="true">open_in_new</span>
+            <UiIcon name="open_in_new" class="sumi-meta-icon" />
           </button>
 
           <button class="theme-toggle" type="button" :aria-label="`切换主题，当前为${themeLabel}`" :title="themeLabel" @click="cycleTheme">
@@ -350,7 +355,7 @@ watch([themeMode, systemDark], () => {
                 :allow-github-content="route.name === 'guestbook' ? shouldShowOverseaContent : undefined"
                 :geo-resolved="route.name === 'guestbook' ? isGeoResolved : undefined"
                 :geo-check-finished="route.name === 'guestbook' ? isGeoCheckFinished : undefined"
-                :theme="route.name === 'guestbook' ? resolvedTheme : undefined"
+                :theme="route.name === 'guestbook' || route.name === 'intro' ? resolvedTheme : undefined"
               />
             </section>
           </Transition>
@@ -399,7 +404,17 @@ watch([themeMode, systemDark], () => {
           <button class="wechat-dialog-x" type="button" aria-label="关闭微信公众号弹窗" @click="closeWechatDialog">×</button>
           <h2 id="wechat-dialog-title" class="wechat-dialog-title">微信公众号</h2>
           <div class="wechat-qr-shell">
-            <img :src="wechatQrCode" alt="微信公众号二维码" class="wechat-qr" />
+            <img
+              v-if="!wechatQrError"
+              :src="wechatQrCode"
+              alt="微信公众号二维码"
+              width="258"
+              height="258"
+              class="wechat-qr"
+              @load="wechatQrError = false"
+              @error="wechatQrError = true"
+            />
+            <p v-else class="wechat-qr-error">二维码加载失败，请稍后重试。</p>
           </div>
           <div class="wechat-dialog-actions">
             <button class="wechat-close-button" type="button" @click="closeWechatDialog">关闭</button>
@@ -411,7 +426,7 @@ watch([themeMode, systemDark], () => {
     <Transition name="wechat-dialog-fade">
       <div v-if="isSumiNoticeOpen" class="wechat-dialog-layer" role="presentation" @click.self="closeSumiNotice">
         <section
-          class="wechat-dialog"
+          class="wechat-dialog sumi-dialog"
           role="dialog"
           aria-modal="true"
           aria-labelledby="sumi-notice-title"
@@ -419,7 +434,9 @@ watch([themeMode, systemDark], () => {
         >
           <button class="wechat-dialog-x" type="button" aria-label="关闭 OC 提示" @click="closeSumiNotice">×</button>
           <h2 id="sumi-notice-title" class="wechat-dialog-title">提示</h2>
-          <p id="sumi-notice-description" class="sumi-notice-description">此页面包含大量由生成式人工智能生成的作品，是否继续访问？</p>
+          <p id="sumi-notice-description" class="sumi-notice-description">
+            此页面包含大量由生成式人工智能生成的<span class="nowrap">作品</span>，是否继续访问？
+          </p>
           <div class="sumi-dialog-actions">
             <button class="sumi-dialog-button" type="button" @click="dismissSumiMeta">算了</button>
             <button class="sumi-dialog-button sumi-dialog-button-primary" type="button" @click="continueToSumi">继续</button>
@@ -580,7 +597,6 @@ watch([themeMode, systemDark], () => {
 
 .tab-icon {
   font-size: 1rem;
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
   line-height: 1;
 }
 
@@ -872,7 +888,17 @@ watch([themeMode, systemDark], () => {
 .wechat-qr {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border: 1px solid var(--line);
+}
+
+.wechat-qr-error {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .wechat-dialog-actions {
@@ -886,6 +912,15 @@ watch([themeMode, systemDark], () => {
   background: transparent;
   font: inherit;
   cursor: pointer;
+}
+
+.sumi-dialog {
+  width: min(100%, 27rem);
+  padding: 1.5rem 1.75rem;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .sumi-notice-description {

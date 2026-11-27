@@ -28,6 +28,7 @@ const loadError = ref(false);
 let giscusScript;
 let giscusObserver;
 let giscusLoadTimeout;
+let giscusMessageHandler;
 
 const giscusTheme = () => {
   const themeName = props.theme === 'dark' ? 'dark' : 'light';
@@ -36,11 +37,19 @@ const giscusTheme = () => {
   return themeUrl.href;
 };
 
-const clearGiscus = () => {
+const detachGiscusListeners = () => {
   giscusObserver?.disconnect();
   giscusObserver = undefined;
   window.clearTimeout(giscusLoadTimeout);
   giscusLoadTimeout = undefined;
+  if (giscusMessageHandler) {
+    window.removeEventListener('message', giscusMessageHandler);
+    giscusMessageHandler = undefined;
+  }
+};
+
+const clearGiscus = () => {
+  detachGiscusListeners();
   giscusRoot.value?.replaceChildren();
   giscusScript = undefined;
   isLoading.value = false;
@@ -58,17 +67,23 @@ const loadGiscus = async () => {
   const finishLoading = () => {
     if (!giscusScript) return;
 
-    giscusObserver?.disconnect();
-    giscusObserver = undefined;
-    window.clearTimeout(giscusLoadTimeout);
-    giscusLoadTimeout = undefined;
+    detachGiscusListeners();
     isLoading.value = false;
   };
+
+  giscusMessageHandler = (event) => {
+    if (event.origin === 'https://giscus.app' && event.data?.giscus) {
+      finishLoading();
+    }
+  };
+  window.addEventListener('message', giscusMessageHandler);
 
   giscusObserver = new MutationObserver(() => {
     const frame = giscusRoot.value?.querySelector('iframe.giscus-frame');
 
     if (!frame) return;
+    giscusObserver?.disconnect();
+    giscusObserver = undefined;
     frame.addEventListener('load', finishLoading, { once: true });
   });
   giscusObserver.observe(giscusRoot.value, { childList: true, subtree: true });
@@ -76,11 +91,10 @@ const loadGiscus = async () => {
   giscusLoadTimeout = window.setTimeout(() => {
     if (!isLoading.value) return;
 
-    giscusObserver?.disconnect();
-    giscusObserver = undefined;
+    detachGiscusListeners();
     isLoading.value = false;
     loadError.value = true;
-  }, 15000);
+  }, 9000);
 
   const script = document.createElement('script');
   giscusScript = script;
@@ -102,10 +116,7 @@ const loadGiscus = async () => {
 
   script.addEventListener('error', () => {
     if (giscusScript === script) {
-      giscusObserver?.disconnect();
-      giscusObserver = undefined;
-      window.clearTimeout(giscusLoadTimeout);
-      giscusLoadTimeout = undefined;
+      detachGiscusListeners();
       isLoading.value = false;
       loadError.value = true;
     }
@@ -157,10 +168,25 @@ onBeforeUnmount(clearGiscus);
       </div>
 
       <div key="giscus-root" ref="giscusRoot" class="giscus-root" aria-live="polite"></div>
-      <p v-if="isLoading" class="guestbook-status">正在加载留言……</p>
+
+      <div v-if="isLoading" class="guestbook-loading">
+        <div class="guestbook-skeleton" aria-hidden="true">
+          <div class="guestbook-skeleton-row">
+            <span class="guestbook-skeleton-bar guestbook-skeleton-sm"></span>
+            <span class="guestbook-skeleton-bar guestbook-skeleton-xs"></span>
+          </div>
+          <span class="guestbook-skeleton-box"></span>
+        </div>
+        <p class="guestbook-status">
+          评论区加载中… 如果长时间未显示，可以直接前往
+          <a :href="discussionUrl" target="_blank" rel="noopener noreferrer">GitHub Discussion #2</a>
+          留言。
+        </p>
+      </div>
+
       <p v-else-if="loadError" class="guestbook-status">
-        留言框暂时没加载出来，可以先去
-        <a :href="discussionUrl" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
+        评论区暂时没加载出来，可以直接去
+        <a :href="discussionUrl" target="_blank" rel="noopener noreferrer">GitHub Discussion #2</a>
         留言。
       </p>
     </template>
@@ -201,9 +227,66 @@ onBeforeUnmount(clearGiscus);
   color: var(--muted);
 }
 
+.guestbook-loading {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.guestbook-skeleton {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel-weak);
+}
+
+.guestbook-skeleton-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.guestbook-skeleton-bar,
+.guestbook-skeleton-box {
+  display: block;
+  border-radius: 0.5rem;
+  background: var(--panel-blue);
+  animation: guestbook-pulse 1.5s ease-in-out infinite;
+}
+
+.guestbook-skeleton-sm {
+  width: 7rem;
+  height: 1rem;
+}
+
+.guestbook-skeleton-xs {
+  width: 4rem;
+  height: 1rem;
+}
+
+.guestbook-skeleton-box {
+  height: 6.5rem;
+}
+
+@keyframes guestbook-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guestbook-skeleton-bar,
+  .guestbook-skeleton-box {
+    animation: none;
+  }
+}
+
 .giscus-root {
   min-width: 0;
   padding-top: 0.25rem;
 }
-
 </style>

@@ -1,14 +1,8 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue';
+import UiIcon from '@/components/icons/UiIcon.vue';
 
-const friendLinks = [
-  {
-    name: '朋友的网站',
-    url: 'https://example.com/',
-    avatar: '/avatar.png',
-    description: '这里写一句简单的介绍。',
-  },
-];
+const friendLinks = [];
 
 const siteInfoText = [
   'title: "HoshinoStarry",',
@@ -67,7 +61,7 @@ onBeforeUnmount(() => {
   <section class="page-panel">
     <p class="eyebrow">Friends</p>
     <h2 class="title">朋友们</h2>
-    <ul class="friend-list">
+    <ul v-if="friendLinks.length" class="friend-list">
       <li v-for="friend in friendLinks" :key="friend.url" class="friend-item">
         <a
           class="friend-card"
@@ -81,10 +75,11 @@ onBeforeUnmount(() => {
             <strong class="friend-name">{{ friend.name }}</strong>
             <span class="friend-description">{{ friend.description }}</span>
           </span>
-          <span class="material-icons friend-open-icon" aria-hidden="true">open_in_new</span>
+          <UiIcon name="open_in_new" class="friend-open-icon" />
         </a>
       </li>
     </ul>
+    <p v-else class="friend-empty">暂未添加友链，欢迎交换。</p>
     <section class="site-info">
       <div class="site-info-header">
         <h3 class="site-info-title">本站信息</h3>
@@ -122,6 +117,16 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.friend-empty {
+  padding: 1.25rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  background: var(--panel-weak);
+  font-size: 0.92rem;
+  text-align: center;
 }
 
 .friend-card {
