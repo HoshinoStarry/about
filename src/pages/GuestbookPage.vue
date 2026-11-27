@@ -21,7 +21,7 @@ const props = defineProps({
 });
 
 const discussionUrl = 'https://github.com/HoshinoStarry/about/discussions/2';
-const giscusThemeVersion = '20260720-1';
+const giscusThemeVersion = '20261127-1';
 const giscusRoot = ref(null);
 const isLoading = ref(false);
 const loadError = ref(false);
@@ -191,7 +191,7 @@ onBeforeUnmount(clearGiscus);
 }
 
 .guestbook-status a {
-  color: var(--navy);
+  color: var(--blue-strong);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.22em;

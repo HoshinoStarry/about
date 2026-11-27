@@ -1,4 +1,6 @@
 <script setup>
+import { onBeforeUnmount, ref } from 'vue';
+
 const friendLinks = [
   {
     name: '朋友的网站',
@@ -7,6 +9,58 @@ const friendLinks = [
     description: '这里写一句简单的介绍。',
   },
 ];
+
+const siteInfoText = [
+  'title: "HoshinoStarry",',
+  'imgurl: "https://avatars.githubusercontent.com/u/29855441?v=4",',
+  'desc: "whoami",',
+  'siteurl: "https://about.hoshino.host/"',
+].join('\n');
+
+const copied = ref(false);
+let resetCopyTimer;
+
+const copySiteInfo = async () => {
+  let didCopy = false;
+
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(siteInfoText);
+      didCopy = true;
+    } catch {
+      didCopy = false;
+    }
+  }
+
+  if (!didCopy) {
+    const textarea = document.createElement('textarea');
+    textarea.value = siteInfoText;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      didCopy = document.execCommand('copy');
+    } catch {
+      didCopy = false;
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  }
+
+  if (!didCopy) return;
+
+  copied.value = true;
+  clearTimeout(resetCopyTimer);
+  resetCopyTimer = setTimeout(() => {
+    copied.value = false;
+  }, 2000);
+};
+
+onBeforeUnmount(() => {
+  clearTimeout(resetCopyTimer);
+});
 </script>
 
 <template>
@@ -31,6 +85,15 @@ const friendLinks = [
         </a>
       </li>
     </ul>
+    <section class="site-info">
+      <div class="site-info-header">
+        <h3 class="site-info-title">本站信息</h3>
+        <button type="button" class="copy-button" @click="copySiteInfo">
+          {{ copied ? '已复制' : '复制' }}
+        </button>
+      </div>
+      <pre class="site-info-code"><code>{{ siteInfoText }}</code></pre>
+    </section>
   </section>
 </template>
 
@@ -75,12 +138,12 @@ const friendLinks = [
 }
 
 .friend-card:hover {
-  border-color: var(--muted);
+  border-color: var(--blue-strong);
   background: var(--panel);
 }
 
 .friend-card:focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 2px solid var(--blue-strong);
   outline-offset: 2px;
 }
 
@@ -116,5 +179,60 @@ const friendLinks = [
   align-self: center;
   color: var(--muted);
   font-size: 1.1rem;
+}
+
+.site-info {
+  margin-top: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.site-info-title {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.copy-button {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--muted);
+  background: var(--panel-weak);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.copy-button:hover {
+  border-color: var(--blue-strong);
+  color: var(--blue-strong);
+  background: var(--panel);
+}
+
+.copy-button:focus-visible {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: 2px;
+}
+
+.site-info-code {
+  overflow-x: auto;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--ink);
+  background: var(--panel);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.75;
 }
 </style>

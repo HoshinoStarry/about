@@ -47,6 +47,7 @@ const overseaSocialLinks = ref([
 ]);
 
 const nowYear = ref(new Date().getFullYear());
+const buildTime = __CLOUDFLARE_BUILD_TIME__;
 const userIpInfo = ref({});
 const cloudflareNode = ref('');
 const isGeoResolved = ref(false);
@@ -362,6 +363,7 @@ watch([themeMode, systemDark], () => {
           <strong>除另有说明外，本站部分内容由生成式人工智能生成</strong> ·
           <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ siteIcp }}</a>
         </p>
+        <p v-if="buildTime">构建时间: {{ buildTime }}</p>
         <p v-if="userIpInfo.ip">
           您的IP地址:
           <a
@@ -448,13 +450,14 @@ watch([themeMode, systemDark], () => {
 }
 
 .hero-main {
-  --hero-logo-height: calc(var(--hero-row-height) * 0.7);
-  --hero-row-height: max(10rem, 18vw);
+  --hero-row-height: clamp(7.5rem, 14vw, 9.5rem);
+  --hero-logo-height: calc(var(--hero-row-height) * 0.72);
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  padding-right: 3rem;
-  gap: 1.25rem;
+  justify-content: center;
+  padding-inline: 2.75rem;
+  gap: 1.5rem;
 }
 
 .profile-image-shell {
@@ -512,8 +515,9 @@ watch([themeMode, systemDark], () => {
 
 .hero-title {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   align-items: center;
+  justify-content: center;
   min-width: 0;
   height: var(--hero-logo-height);
   margin: 0;
@@ -526,14 +530,15 @@ watch([themeMode, systemDark], () => {
   max-width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: left center;
+  object-position: center;
 }
 
 .hero-bio {
   max-width: 34rem;
-  margin-top: 0;
+  margin: 0 auto;
   color: var(--muted);
   font-size: 0.98rem;
+  text-align: center;
 }
 
 .hero-meta {
@@ -582,7 +587,7 @@ watch([themeMode, systemDark], () => {
 .tab-button:hover,
 .sumi-meta-button:hover,
 .tab-button.is-active {
-  color: var(--navy);
+  color: var(--blue-strong);
 }
 
 .sumi-meta-button {
@@ -619,7 +624,7 @@ watch([themeMode, systemDark], () => {
 }
 
 .theme-toggle:hover {
-  color: var(--navy);
+  color: var(--blue-strong);
 }
 
 .theme-toggle svg {
@@ -636,6 +641,7 @@ watch([themeMode, systemDark], () => {
 .social-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem 1rem;
 }
 
@@ -800,7 +806,7 @@ watch([themeMode, systemDark], () => {
 
 .cloudflare-node:hover,
 .cloudflare-node:focus-visible {
-  color: var(--navy);
+  color: var(--blue-strong);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -818,7 +824,7 @@ watch([themeMode, systemDark], () => {
 }
 
 .icp-info a:hover {
-  color: var(--navy);
+  color: var(--blue-strong);
 }
 
 .wechat-dialog-layer {
@@ -828,7 +834,7 @@ watch([themeMode, systemDark], () => {
   display: grid;
   place-items: center;
   padding: 1.25rem;
-  background: rgba(0, 0, 0, 0.38);
+  background: rgba(15, 25, 48, 0.42);
 }
 
 .wechat-dialog {
@@ -837,6 +843,7 @@ watch([themeMode, systemDark], () => {
   padding: 1.5rem;
   border: 1px solid var(--line);
   background: var(--paper);
+  box-shadow: var(--soft-shadow);
 }
 
 .wechat-dialog-x {
@@ -908,7 +915,7 @@ watch([themeMode, systemDark], () => {
 .sumi-dialog-button:hover,
 .sumi-dialog-button:focus-visible,
 .sumi-dialog-button-primary {
-  color: var(--navy);
+  color: var(--blue-strong);
 }
 
 .sumi-dialog-button-primary {
@@ -931,10 +938,18 @@ watch([themeMode, systemDark], () => {
   }
 
   .hero-main {
+    --hero-row-height: clamp(6.75rem, 28vw, 8.25rem);
+    --hero-logo-height: clamp(4.75rem, 20vw, 5.75rem);
+    flex-direction: column;
     align-items: center;
-    --hero-row-height: max(10rem, 18vw);
-    padding-right: 3.25rem;
-    gap: 1rem;
+    justify-content: center;
+    padding-inline: 0;
+    padding-top: 0.5rem;
+    gap: 0.85rem;
+  }
+
+  .hero-title {
+    width: 100%;
   }
 }
 </style>

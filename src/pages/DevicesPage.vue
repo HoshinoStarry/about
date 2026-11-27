@@ -4,8 +4,10 @@ import MyDevicesHistory from '@/components/contents/MyDevicesHistory.vue';
 
 <template>
   <section class="page-panel">
-    <p class="eyebrow">Devices</p>
-    <h2 class="title">用过的设备</h2>
+    <header class="page-header">
+      <p class="eyebrow">Devices</p>
+      <h2 class="title">用过的设备</h2>
+    </header>
     <MyDevicesHistory />
   </section>
 </template>
@@ -14,6 +16,11 @@ import MyDevicesHistory from '@/components/contents/MyDevicesHistory.vue';
 .page-panel {
   display: grid;
   gap: 1rem;
+}
+
+.page-header {
+  display: grid;
+  gap: 0.25rem;
 }
 
 .eyebrow {
@@ -27,5 +34,6 @@ import MyDevicesHistory from '@/components/contents/MyDevicesHistory.vue';
   color: var(--navy);
   font-size: 1.35rem;
   font-weight: 700;
+  line-height: 1.3;
 }
 </style>

@@ -7,7 +7,6 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 const markdownAssets = [
   { route: '/assets/markdown/home.md', source: './src/content/home.md' },
-  { route: '/assets/markdown/about.md', source: './src/content/about.md' },
   { route: '/assets/markdown/devices.md', source: './src/content/devices.md' },
 ].map((asset) => ({
   ...asset,
@@ -74,12 +73,37 @@ const giscusThemeHeaders = () => ({
   configurePreviewServer: configureGiscusThemeHeaders,
 })
 
+const isCloudflareBuild = process.env.WORKERS_CI === '1' || process.env.CF_PAGES === '1'
+
+const formatBuildTime = (date = new Date()) => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+      .formatToParts(date)
+      .filter((part) => part.type !== 'literal')
+      .map((part) => [part.type, part.value]),
+  )
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute} UTC+8`
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [vue(), vueDevTools(), ...agentMarkdownAssets(), giscusThemeHeaders()],
+  define: {
+    __CLOUDFLARE_BUILD_TIME__: JSON.stringify(
+      command === 'build' && isCloudflareBuild ? formatBuildTime() : '',
+    ),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
-})
+}))

@@ -17,7 +17,7 @@ const routes = [
     path: '/about',
     name: 'about',
     component: AboutPage,
-    meta: { label: '关于', icon: 'info' },
+    meta: { label: '关于', icon: 'info', hidden: true },
   },
   {
     path: '/devices',
@@ -39,13 +39,15 @@ const routes = [
   },
 ];
 
-export const navRoutes = routes.map((route) => ({
-  name: route.name,
-  path: route.path,
-  label: route.meta.label,
-  icon: route.meta.icon,
-  requiresOversea: Boolean(route.meta.requiresOversea),
-}));
+export const navRoutes = routes
+  .filter((route) => !route.meta?.hidden)
+  .map((route) => ({
+    name: route.name,
+    path: route.path,
+    label: route.meta.label,
+    icon: route.meta.icon,
+    requiresOversea: Boolean(route.meta.requiresOversea),
+  }));
 
 export const router = createRouter({
   history: createWebHistory(),

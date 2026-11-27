@@ -129,7 +129,7 @@ onMounted(loadContributions);
 
 <style scoped>
 .activity {
-  --cell-empty: #ebedf0;
+  --cell-empty: #e2eefb;
   --cell-1: #9be9a8;
   --cell-2: #40c463;
   --cell-3: #30a14e;
@@ -233,7 +233,7 @@ onMounted(loadContributions);
 
 @media (prefers-color-scheme: dark) {
   :global(:root:not([data-theme])) .activity {
-    --cell-empty: #161b22;
+    --cell-empty: #132842;
     --cell-1: #0e4429;
     --cell-2: #006d32;
     --cell-3: #26a641;
@@ -242,7 +242,7 @@ onMounted(loadContributions);
 }
 
 :global(:root[data-theme='dark']) .activity {
-  --cell-empty: #161b22;
+  --cell-empty: #132842;
   --cell-1: #0e4429;
   --cell-2: #006d32;
   --cell-3: #26a641;
