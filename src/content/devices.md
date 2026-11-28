@@ -30,7 +30,7 @@ NIC: Intel Wi-Fi 6 AX200 + Realtek Gigabit Ethernet
 4. ~~Microsoft Surface Pro 5 (Intel Core i5-7300U | 8GB+256GB)~~
 5. ~~Xiaomi Pad 7 (Qualcomm Snapdragon 7+ Gen 3 | 12GB+256GB)~~
 6. ~~Apple iPad Pro 11' Gen 1 (Apple A12X | 4GB+256GB)~~
-7. **Apple iPad Pro 11' Gen 3** (Apple M1 | 8GB+128GB)
+7. ~~Apple iPad Pro 11' Gen 3 (Apple M1 | 8GB+128GB)~~
 
 ### 手机
 
