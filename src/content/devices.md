@@ -21,6 +21,7 @@ NIC: Intel Wi-Fi 6 AX200 + Realtek Gigabit Ethernet
 6. ~~Apple MacBook Air 13' 2022 (Apple M2 | 16GB+512GB)~~
 7. **Apple MacBook Air 13' 2022** (Apple M2 | 24GB+1TB)
 8. **Lenovo Xiaoxin Air 14 Plus 2022** (Intel Core i5-1240P | 16GB+512GB)
+9. **Apple MacBook Pro 14' 2021（无头骑士）** (Apple M1 Pro 8C | 16GB+512GB)
 
 ### 平板电脑 / 二合一
 
