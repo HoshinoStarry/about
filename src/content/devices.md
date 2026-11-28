@@ -20,6 +20,7 @@ NIC: Intel Wi-Fi 6 AX200 + Realtek Gigabit Ethernet
 5. **Lenovo LEGION Y9000P 2023** (Intel Core i9-13900HX | NVIDIA GeForce RTX 4070 Laptop 8GB | 32GB+2TB+1TB?)
 6. ~~Apple MacBook Air 13' 2022 (Apple M2 | 16GB+512GB)~~
 7. **Apple MacBook Air 13' 2022** (Apple M2 | 24GB+1TB)
+8. **Lenovo Xiaoxin Air 14 Plus 2022** (Intel Core i5-1240P | 16GB+512GB)
 
 ### 平板电脑 / 二合一
 
@@ -52,7 +53,7 @@ NIC: Intel Wi-Fi 6 AX200 + Realtek Gigabit Ethernet
 17. **Apple iPhone 17 Pro** (Apple A19 Pro | 12GB+512GB)
 18. ~~Apple iPhone SE Gen 2 (Apple A13 | 3GB+64GB)~~
 19. ~~Xiaomi 14 (Qualcomm Snapdragon 8 Gen 3 | 12GB+256GB)~~
-20. Xiaomi 15 (Qualcomm Snapdragon 8 Elite | 16GB+512GB)
+20. ~~Xiaomi 15 (Qualcomm Snapdragon 8 Elite | 16GB+512GB)~~
 21. Apple iPhone 13 mini (Apple A15 | 4GB+128GB)
 22. Xiaomi MIX Flip (Qualcomm Snapdragon 8 Gen 3 | 12GB+256GB)
 
